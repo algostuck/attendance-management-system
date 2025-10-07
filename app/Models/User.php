@@ -17,9 +17,9 @@ use Filament\Panel;
 
 class User extends Authenticatable implements FilamentUser
 {
-    use HasFactory, Notifiable,SoftDeletes,HasApiTokens,HasRoles,HasPanelShield;
+    use HasFactory, Notifiable, SoftDeletes, HasApiTokens, HasRoles, HasPanelShield;
 
-     public function canAccessPanel(Panel $panel): bool
+    public function canAccessPanel(Panel $panel): bool
     {
         return $this->role == 'admin';
     }
@@ -83,9 +83,9 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(Schedule::class);
     }
 
-   //absence
-   public function absences()
-   {
-       return $this->hasMany(Absence::class);
-   }
+    //absence
+    public function absences()
+    {
+        return $this->hasMany(Absence::class);
+    }
 }

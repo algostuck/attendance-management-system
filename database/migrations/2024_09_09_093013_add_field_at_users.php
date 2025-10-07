@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
+            $table->string('hikvision_person_id')->nullable();
             $table->string('first_name')->nullable();
             $table->string('last_name')->nullable();
             $table->date('date_of_birth')->nullable();
@@ -45,7 +46,7 @@ return new class extends Migration
             $table->dropForeign(['lab_id']);
             $table->dropForeign(['department_id']);
             //drop column
-            $table->dropColumn(['first_name', 'last_name', 'date_of_birth', 'gender', 'address', 'position', 'phone', 'lab_id', 'department_id', 'face_embedding', 'image', 'fcm_token']);
+            $table->dropColumn(['hikvision_person_id','first_name', 'last_name', 'date_of_birth', 'gender', 'address', 'position', 'phone', 'lab_id', 'department_id', 'face_embedding', 'image', 'fcm_token']);
         });
     }
 };
